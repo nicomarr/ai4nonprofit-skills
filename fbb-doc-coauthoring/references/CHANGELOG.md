@@ -4,6 +4,18 @@ All notable changes to this skill are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/),
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## [v0.0.2] — 2026-04-30
+
+Bug-fix patch. The v0.0.1 frontmatter `description` was ~1350 characters, which violates the [Agent Skills Specification](https://agentskills.io/specification) constraint that the `description` field must be at most 1024 characters. This non-conformance went unnoticed at v0.0.1 release because the GitHub release process does not validate frontmatter against the spec; it only surfaced when uploading to a spec-conformant client (the claude.ai web app skill uploader rejected the package with the exact 1024-character error). v0.0.2 brings the frontmatter into spec compliance. No change to the workflow, references, or behaviour.
+
+### Fixed
+
+- **Frontmatter `description` shortened from ~1350 to 993 characters** to comply with the Agent Skills Specification's 1024-character limit on the `description` field. The trim removed (a) the duplicate enumeration of document types — the list now appears once and the trigger sentence references "any of the document types above"; (b) the sub-cluster sub-bullets inside Community Development and Social Development; (c) the parenthetical detail on Mi'kmaq language preservation (Francis-Smith orthography, language-teaching films) — Francis-Smith remains in the SKILL.md body. Preserved triggers: Flat Bay Band, FBB, No'kmaq Village, NARMN, Bay St. George Powwow, the four Directions Departments by name, Mi'kmaq language preservation, and the explicit "Use in preference to generic doc-coauthoring" deferral clause.
+
+### Known issues
+
+- The skill router has slightly less surface area to match against for the Community Development sub-streams (Memberships & Cultural Connections, Employment & Training, Environment & Development) and the Social Development sub-stream (Social Empowerment & Equity), which were dropped from the description. If routing accuracy on those specific sub-streams degrades in practice, the v0.0.3 plan is to move them into a `references/triggers.md` cheat-sheet and let the router reach them through the SKILL.md body rather than the frontmatter.
+
 ## [v0.0.1] — 2026-04-29
 
 Initial public release.
