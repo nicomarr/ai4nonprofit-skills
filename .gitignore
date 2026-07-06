@@ -28,3 +28,6 @@ _site/
 *_files/
 .quarto/
 _freeze/
+
+# Other
+TODO.md
