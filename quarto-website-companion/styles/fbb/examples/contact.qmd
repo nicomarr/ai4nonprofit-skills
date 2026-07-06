@@ -1,0 +1,26 @@
+---
+title: "Contact"
+---
+
+<!-- Excerpt-length example page for the fbb style pack, derived from
+     https://flatbayband.ca/fbb-wp/contact/ (fetched 2026-07-06). The
+     live page lists a directory of named staff with personal email
+     addresses, plus mailing and street addresses; all are deliberately
+     omitted here. This pack publishes only the general contact, the
+     single-published-contact convention its lint.json enforces. -->
+
+::: {.lead}
+The best way to reach us is by email at
+[info@flatbayband.ca](mailto:info@flatbayband.ca), or call 709-647-1370
+during office hours.
+:::
+
+## Hours of Operation
+
+Office hours open to the public:
+
+- Monday to Thursday: 9:00AM to 3:30PM
+- Friday: 9:00AM to 2:30PM
+
+**After hours:** leave a voice message or email, and the staff person
+affiliated with your purpose for calling will follow up.

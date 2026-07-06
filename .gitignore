@@ -22,3 +22,9 @@ build/
 .history/
 logs/
 .specstory/
+
+# Quarto render outputs (skill example renders)
+_site/
+*_files/
+.quarto/
+_freeze/

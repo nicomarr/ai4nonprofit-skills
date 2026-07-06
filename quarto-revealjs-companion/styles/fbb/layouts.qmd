@@ -1,0 +1,111 @@
+---
+title: "FBB • Layout Gallery"
+subtitle: "Copy-paste-ready layouts for the fbb style pack"
+date: today
+author: "Flat Bay Band, Inc. • No'kmaq Village"
+---
+
+<!--
+Layouts for FBB presentations. Each slide below is a template: copy the
+block, replace the text. The classes (.eyebrow, .foundation, .principle,
+.key, .soft, .subhead, .nowrap) are styled by theme.scss. Conventions are
+binding; see style.md (protected terms, bullet separator, no invented
+numbers, [CULTURAL REVIEW NEEDED] placeholders for uncertain Mi'kmaq
+terms).
+-->
+
+## {.title-hero}
+
+<!-- TITLE HERO, an opening slide in the site's voice. Use it as the
+     first slide after (or instead of leaning on) the frontmatter title
+     slide. Keep the one-key-term / one-soft-term structure. -->
+
+```{=html}
+<p class="eyebrow">Flat Bay Band, Inc. • No'kmaq Village</p>
+<hr class="foundation">
+<h1 class="principle">Policies from the <span class="key">community</span>, for the <span class="soft">community</span>.</h1>
+<p class="subhead">Self-governance rooted in Mi'kmaq traditions and values: Ewipkek • Calm Waters</p>
+```
+
+::: {.notes}
+- The principle is the only display line that takes a terminal period
+- For deck-specific principles, keep: light display line, one underlined
+  key term, one soft term
+:::
+
+## Content slide {.smaller}
+
+A standard body slide: one idea, **bold key terms**, ink-soft support.
+
+- **Four Directions Departments**: Health & Wellness, Community
+  Development, Social Development, Creative Expressions
+- **Language & culture**: Francis-Smith orthography teaching films,
+  in-class and on-line language arts, summer camps
+- **Bay St. George Powwow**: the largest on the west coast of
+  Newfoundland and Labrador
+
+::: {.notes}
+- Bold carries emphasis; the charcoal underline is reserved for the hero
+:::
+
+## Two columns {.smaller}
+
+:::: {.columns}
+
+::: {.column width="55%"}
+Text on the left, in the community's plain voice: short sentences,
+concrete facts, no invented numbers.
+:::
+
+::: {.column width="45%"}
+```{.python}
+# code or an image on the right
+programme = plan(community_led=True,
+                 numbers="sourced")
+```
+:::
+
+::::
+
+::: {.notes}
+- 55/45 with the text leading; flip when the visual is the point
+:::
+
+## Verbatim quote {.smaller}
+
+Plain-language summary first, then the exact text in the site's
+blockquote treatment (charcoal spine, faint wash):
+
+> "Our mission is to maintain a self-governance structure … and to
+> preserve the Mi'kmaq Culture by restoring identity, encouraging pride &
+> unity & supporting spiritual & artistic expression."
+
+*Verbatim quotes are reproduced exactly, punctuation and all.*
+
+::: {.notes}
+- Quote from the mission statement at flatbayband.ca/fbb-wp/about/
+:::
+
+# Section divider {.center}
+
+<!-- Section slides use a level-1 heading + .center; the theme renders
+     them in the light display weight. No terminal period. -->
+
+##  {.center}
+
+**Wela'lin** (thank you)
+
+<br>
+
+[info@flatbayband.ca](mailto:info@flatbayband.ca)
+
+::: {.footer}
+Flat Bay Band, Inc. • No'kmaq Village
+:::
+
+::: {.notes}
+- Closing slide: blank title, centered, general contact only (personal
+  staff addresses stay out of decks; see style.md)
+- [CULTURAL REVIEW NEEDED: confirm "Wela'lin" spelling/usage with the
+  language programme before first public use]
+:::

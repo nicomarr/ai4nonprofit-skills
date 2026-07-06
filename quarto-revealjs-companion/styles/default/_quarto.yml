@@ -1,0 +1,31 @@
+# Project-level config for a multi-deck Quarto reveal.js website.
+# Place at the project root; shared options here apply to every deck so the
+# individual .qmd frontmatter blocks can stay short.
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    # Prefix a path with "!" to exclude it from rendering, e.g. a draft:
+    # - "!00-course-overview.qmd"
+
+format:
+  revealjs:
+    theme: default
+    footer: "Your Course | © 2026 Your Name. All rights reserved."
+    slide-number: true
+    chalkboard:
+      buttons: false
+    preview-links: auto
+    transition: slide
+    background-transition: fade
+    highlight-style: github
+    code-fold: false
+    code-overflow: wrap
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
+jupyter: python3

@@ -1,0 +1,290 @@
+---
+title: "Introduction to APIs & Jupyter notebooks"
+subtitle: "Lesson 3"
+date: "2026-02-24"
+author: "[Instructor Name]"
+format:
+    revealjs: default
+---
+
+## Recap of Last Lesson {.smaller}
+::: {.incremental}
+- **Clear, specific prompts** with **ALL relevant context** are the foundation of effective LLM use
+- **Structure prompts** using **Markdown** or **XML tags** to reduce ambiguity in complex tasks
+- Use **chain-of-thought prompting** to improve accuracy and transparency for multi-step reasoning
+- **Examples** (one-shot/few-shot) and **prompt templates** improve consistency across tasks
+- **Iterate and improve**: refine prompts based on output, and always validate results
+:::
+
+
+## Roadmap {.smaller}
+
+```{=html}
+<style>
+.reveal .roadmap {
+  margin-left: 60px;
+  margin-top: 5px;
+}
+
+.reveal .roadmap .timeline-item {
+  position: relative;
+  padding-left: 50px;
+  margin-bottom: 18px;
+  font-size: 0.95em;
+  color: #888;
+  line-height: 1.1;
+}
+
+.reveal .roadmap .timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid #4a9d5f;
+  background-color: white;
+}
+
+.reveal .roadmap .timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: calc(50% + 15px);
+  width: 2px;
+  height: calc(100% + 18px);
+  background-color: #4a9d5f;
+}
+
+.reveal .roadmap .timeline-item.active {
+  font-weight: bold;
+  color: black;
+}
+
+.reveal .roadmap .timeline-item.active::before {
+  background-color: #2c5f8d;
+  border-color: #2c5f8d;
+}
+</style>
+```
+
+<br>
+
+::: {.roadmap}
+::: {.timeline-item}
+Lesson 1: Introduction to AI and LLMs
+:::
+
+::: {.timeline-item}
+Lesson 2: Context Engineering
+:::
+
+::: {.timeline-item .active}
+Lesson 3: Introduction to APIs and Jupyter Notebooks
+:::
+
+::: {.timeline-item}
+Lesson 4: Systematic Error Analysis & Evaluation
+:::
+
+::: {.timeline-item}
+Lesson 5: Document Processing & Citations
+:::
+
+::: {.timeline-item}
+Lesson 6: Data Exploration, Transformation & Visualization with LLMs
+:::
+
+::: {.timeline-item}
+Lesson 7: Agent Skills
+:::
+:::
+
+<br>
+**Format:** Weekly live sessions on **Tuesdays** alternating between **lessons + exercises** (60–90 min) and **support sessions** (virtual office hours, 45–60 min)
+
+::: {.notes}
+- Mention: chat, discussions & questions on Discord server (Zoom chat disabled)
+- Next week/live session will again be a support session/virtual office hours (no lesson)
+:::
+
+
+## Today's Learning Objectives
+
+::: {.incremental}
+- Navigate **Jupyter Notebooks** and understand how **Application Programming Interfaces (APIs)** and **Python libraries** enable **programmatic access to LLMs**
+- Experiment with **Claude API parameters** (temperature, extended thinking)
+- Run **automated research workflows** leveraging **multiple APIs** and **prompt templates** to ensure reproducibility and reduce manual effort
+:::
+
+::: {.notes}
+- No need to worry about terminology; we'll will be using this in the hands-on session...
+- Highlight: changing some parameters is only possible via API calls.
+- Automating workflows: also only possible programmatically, and via APIs.
+- Heads-up: The conceptional part for this module will be very brief to leave more time for hands-on practice.
+:::
+
+
+## What is a Jupyter Notebook? {.smaller}
+
+:::: {.columns}
+::: {.column width="37%"}
+- Interactive computing environment mixing **documentation**, **code**, and **outputs**
+- Run **code blocks sequentially**, see **results immediately**
+- Widely used for **data science, ML, research workflows, and [Literate Programming](https://en.wikipedia.org/wiki/Literate_programming)**
+:::
+
+::: {.column width="3%"}
+:::
+
+::: {.column width="60%"}
+![](assets/03-jupyter-notebook.png)
+:::
+::::
+
+*Developed by an [open-source project](https://jupyter.org), Jupyter notebooks can be run in a variety of ways: your [local machine](https://jupyter.org/install), on cloud services like [Google Colab](https://colab.research.google.com), or through extensions in [Microsoft's Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).*
+
+::: {.notes}
+- Think of Jupyter Notebooks as a **software environment** rather than a specific application: Like Microsoft Word, Google Docs, Apple Pages, Open Office are all text processors, Jupyter Notebooks are all that and on top, **allow code execution and data visualization all in one document**.
+- Refer to resources at the end of the presentation for more information on Jupyter Notebooks (including the instructor's own tutorial).
+:::
+
+
+## Application Programming Interfaces (APIs) {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+- Set of **rules and protocols** that allow **different software applications** to communicate with each other.
+- Primary way of how an application is interacting with an **external service** or tool, such as a **database**, or **web service**.
+- Send **requests**, receive **structured responses**
+- Essential for integrating external services into **automated workflows**
+:::
+
+::: {.column width="50%"}
+![](assets/03-api.png)
+:::
+::::
+
+::: {.notes}
+- Draw analogy to human communication: Humans interact with software via **Graphical User Interfaces (GUIs)** (buttons, menus, forms), e.g., a web browser.
+- Software, however, needs to communicate **programmatically** using APIs.
+- APIs provide a **"common denominator"** as applications may be using different programming languages or frameworks.
+:::
+
+
+## Anthropic's Python API Library {.smaller}
+
+:::: {.columns}
+::: {.column width="45%"}
+- **Simplifies API interactions** using **any Python application** (often referred to as SDK - Software Development Kit).
+- Abstracts away **authentication, setting parameters, formatting, and error handling**.
+
+> ***Note:*** LLM API endpoints can also be accessed using other programming languages (e.g., TypeScript, Java, Go, Ruby) or command-line tools like cURL.
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="50%"}
+```{.python code-line-numbers="6-9,11,12"}
+from anthropic import Anthropic
+
+client = Anthropic()
+
+response = client.messages.create(
+  model="claude-haiku-4-5-20251001",
+  max_tokens=1024,
+  temperature=1.0,
+  messages=[
+    {
+      "role": "user",
+      "content": "Tell me a joke about science"
+    }
+  ]
+)
+
+print(response.content[0].text)
+```
+*A code snippet to make a simple API call*
+:::
+::::
+
+::: {.notes}
+- Highlight: meant to be simple and human-readable (for those not familiar with Python, try to read the English words but from right-to-left, like in Arabic or Ajami script - they will make sense, e.g., _"Create a `message` for the `client` and store the API response data in a `response` variable"_).
+- Mention that other LLM providers (OpenAI, Cohere, etc.) also provide very similar SDKs for Python and other programming languages.
+:::
+
+
+## Additional Resources {.smaller}
+
+- [Instructor's Jupyter Notebook Tutorial](https://example.com/jupyter-tutorial)
+- [Project Jupyter Documentation](https://docs.jupyter.org/en/latest/)
+- [Jupyter Notebooks in VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks)
+- [Jupyter Notebook 101 on kaggle](https://www.kaggle.com/code/jhoward/jupyter-notebook-101)
+- [Anthropic's quick start for making API calls](https://docs.claude.com/en/docs/get-started)
+- [Anthropic's API Reference](https://platform.claude.com/docs/en/api/overview)
+- [Anthropic's Client SDKs](https://docs.claude.com/en/api/client-sdks)
+
+
+## Questions?
+
+:::: {.columns}
+::: {.column width="50%"}
+
+<br>
+<br>
+
+Feel free to ask questions by **unmuting yourself**, or on the **Discord Server** (lesson 3 channel)
+
+:::
+
+::: {.column width="50%"}
+![](assets/questions.jpg){width="400" height="400"}
+:::
+::::
+
+
+## Today's Hands-On Session {.smaller .center}
+
+<br>
+
+**Main Focus**: Interacting with Anthropic's LLMs **programmatically** using **Jupyter notebooks** on Google Colab
+
+
+**Lesson 3 Exercises**: Click here ☞ <a href="https://colab.research.google.com/gist/instructor-demo/abc123def456#file-lesson-3-exercises-ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" style="height: 28px; vertical-align: middle;"></a>
+
+
+##  {.smaller .center}
+
+:::: {.columns}
+::: {.column width="42%"}
+### Thank You
+
+Please **complete the poll on Discord** right away to provide feedback on today's live session
+
+Feel free to ask questions, or share your problems on **Discord** in between live sessions
+
+See you for the **next live session**
+:::
+
+::: {.column width="3%"}
+:::
+
+::: {.column width="55%"}
+**Course website**: Scan QR code or visit [https://course.example.com/ai4biomed](https://course.example.com/ai4biomed)
+
+![](assets/course_url_qr.png){width="300"}
+:::
+
+::::
+
+::: {.footer}
+Generated with [Quarto](https://quarto.org) using [Revealjs](https://quarto.org/docs/presentations/revealjs/)
+:::
+
+::: {.notes}
+- Remind attendees to complete the feedback poll on Discord right away
+- Point out that attendees can download the slides of this Quarto (Revealjs) presentation as PDF
+:::

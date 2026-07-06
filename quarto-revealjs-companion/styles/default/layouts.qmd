@@ -1,0 +1,455 @@
+<!--
+HOUSE-STYLE SLIDE LAYOUT GALLERY
+================================
+Copy-paste-ready reveal.js slide layouts matching the reference course decks.
+Each block below is ONE reusable layout, separated by an HTML comment header.
+Pick the layout that fits, copy it into the deck, and replace the placeholder
+text. Do NOT paste the whole gallery into a deck — take only what you need.
+
+Conventions used throughout:
+  * `{.smaller}` on the heading shrinks body text so a denser slide still fits.
+  * `**bold**` highlights the key terms in a bullet (used heavily in this style).
+  * `::: {.notes}` holds speaker notes — invisible on the slide, shown in
+    presenter view. Add them generously; the house style relies on them.
+-->
+
+
+<!-- ========== TITLE / FRONTMATTER (top of every deck) ========== -->
+---
+title: "Lesson Title Here"
+subtitle: "**Lesson N**"
+date: "2026-MM-DD"
+author: "[Author Name]"
+format:
+  revealjs:
+    code-line-numbers: false
+    link-external-newwindow: true
+---
+
+
+<!-- ========== RECAP: TWO COLUMNS (text | text) ========== -->
+## Recap of Last Lecture {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+- First key point from last time, with the **important term** in bold
+- Second key point
+:::
+
+::: {.column width="50%"}
+- Third key point
+- Fourth key point
+:::
+::::
+
+::: {.notes}
+- Quick recap; transition into today's focus
+:::
+
+
+<!-- ========== RECAP: TEXT + CODE COLUMNS ========== -->
+## Recap of Last Lecture {.smaller}
+
+:::: {.columns}
+::: {.column width="40%"}
+- What we did last time, with **key terms** bolded
+- A second takeaway
+:::
+
+::: {.column width="60%"}
+```{.python code-line-numbers="2-4"}
+import anthropic
+client = anthropic.Anthropic()
+response = client.messages.create(...)
+```
+*A short italic caption describing the snippet*
+:::
+::::
+
+
+<!-- ========== TODAY'S LEARNING OBJECTIVES (build list) ==========
+     Keep this slide sparse: ~3 bullets, no image, and NO {.smaller} — the
+     text is short enough to fit comfortably at normal size. -->
+## Today's Learning Objectives
+
+::: {.incremental}
+- First objective — appears on click, with the **action verb** and key term bolded
+- Second objective
+- Third objective
+:::
+
+::: {.notes}
+- Set expectations; note how much is conceptual vs hands-on
+:::
+
+
+<!-- ========== STANDARD CONTENT SLIDE ========== -->
+## Slide Title {.smaller}
+
+- A claim or definition, with the **central concept** in bold
+- A supporting detail
+- One more point
+  - A nested sub-point for detail
+
+::: {.notes}
+- Things to say out loud that aren't on the slide
+:::
+
+
+<!-- ========== TEXT + IMAGE COLUMNS ========== -->
+## Slide Title {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+- Point one
+- Point two
+:::
+
+::: {.column width="45%"}
+![*Optional italic caption*](assets/your-image.png){width="400"}
+:::
+::::
+
+
+<!-- ========== CODE WALKTHROUGH ========== -->
+## Slide Title {.smaller}
+
+```{.python code-line-numbers="3-5"}
+# Highlight specific lines with code-line-numbers
+response = client.messages.create(
+    model="claude-haiku-4-5",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": prompt}],
+)
+```
+
+A sentence of context beneath the code, with the **key idea** bolded.
+
+
+<!-- ========== MERMAID DIAGRAM ========== -->
+## Slide Title {.smaller}
+
+```{mermaid}
+%%| echo: false
+graph TD
+  A("Start"):::input --> |"step"| B("Next"):::output
+  classDef input  fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef output fill:#EAF3DE,stroke:#3B6D11,color:#27500A
+```
+
+
+<!-- ========== HANDS-ON SESSION (centered) ========== -->
+## Today's Hands-On Session {.smaller .center}
+
+<br>
+
+**Main Focus**: One-line description of the practical activity
+
+**Lesson N Exercises**: Click here ☞ <a href="https://colab.research.google.com/..."><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab" style="height: 28px; vertical-align: middle;"></a>
+
+
+<!-- ========== ADDITIONAL RESOURCES (link list) ========== -->
+## Additional Resources {.smaller}
+
+- [Resource title](https://example.com)
+- [Another resource](https://example.com)
+- [Documentation](https://example.com)
+
+
+<!-- ========== QUESTIONS? (text + image) ========== -->
+## Questions?
+
+:::: {.columns}
+::: {.column width="50%"}
+
+<br>
+<br>
+
+Feel free to ask by **unmuting yourself**, or on the **Discord Server** (lesson N channel)
+:::
+
+::: {.column width="50%"}
+![](assets/questions.jpg){width="400" height="400"}
+:::
+::::
+
+
+<!-- ========== SECTION DIVIDER (level-1 heading) ========== -->
+# Section Title
+
+
+<!-- ========== CLOSING / THANK YOU (centered, with footer) ========== -->
+##  {.smaller .center}
+
+:::: {.columns}
+::: {.column width="42%"}
+### Thank You
+
+🙏🏼 Please **complete the poll on Discord** to give feedback on today's session
+
+❓ Ask questions on **Discord** between sessions
+
+🤗 See you next live session
+:::
+
+::: {.column width="3%"}
+:::
+
+::: {.column width="55%"}
+**Course website**: Scan the QR code or visit [your-course-url](https://example.com)
+
+![](assets/course_qr.png){width="300"}
+:::
+::::
+
+::: {.footer}
+Generated with [Quarto](https://quarto.org) using [Revealjs](https://quarto.org/docs/presentations/revealjs/)
+:::
+
+
+<!--
+=====================================================================
+BOARD-MEETING LAYOUTS
+=====================================================================
+The layouts below are for governance / board-meeting decks. They follow
+a different arc from teaching decks: agenda → opening/quorum → numbered
+items (with votes) → action items → closing. Key conventions:
+  * Left-label columns (20-30% / 70-80%) with contextual labels
+  * Blockquotes (>) for formal content (resolutions, official facts)
+  * Checkboxes (- [ ]) for attendance and vote tallies
+  * Vote items split across context + resolution slides
+-->
+
+
+<!-- ========== BOARD: FRONTMATTER ========== -->
+---
+title: "Organisation Name"
+subtitle: "_Q2 2026 Board Meeting_"
+date: 2026-06-29
+date-format: "MMMM D, YYYY"
+author: "Chair Name"
+format:
+  revealjs:
+    embed-resources: true
+    link-external-newwindow: true
+    footer: "Organisation -- Meeting Name -- Date"
+    theme: default
+execute:
+  echo: false
+---
+
+
+<!-- ========== BOARD: AGENDA ========== -->
+## Agenda {.smaller}
+
+:::: {.columns}
+::: {.column width="30%"}
+1. **Opening & quorum**
+2. **Topic area A**
+3. **Topic area B** *(main discussion)*
+4. **Other business**
+:::
+
+::: {.column width="70%"}
+> **Votes required**:
+>
+> - [ ] Description of vote 1 (Item N)
+> - [ ] Description of vote 2 (Item M)
+>
+> **Notes**:
+>
+> - Procedural note (e.g. prior minutes status)
+> - Quorum: N of M directors required
+:::
+::::
+
+::: {.notes}
+- Confirm quorum before proceeding
+- Summarise the meeting flow; flag which items need votes
+:::
+
+
+<!-- ========== BOARD: OPENING & QUORUM ========== -->
+## 1. Opening & quorum {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+1. **Attendance**
+2. **Quorum**
+3. **Minutes**
+:::
+
+::: {.column width="80%"}
+> **Called to order**: _______ time zone A / _______ time zone B
+>
+> **Directors** (quorum: N of M):
+>
+> - [ ] Director One *(role)*
+> - [ ] Director Two *(role)*
+> - [ ] Director Three
+>
+> **Minutes**: status of prior meeting's minutes
+:::
+::::
+
+::: {.notes}
+- Confirm who is present before proceeding; record names in the minutes
+:::
+
+
+<!-- ========== BOARD: LABELLED AGENDA ITEM (no vote) ========== -->
+## 2a. Item title {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+*(no vote)*
+:::
+
+::: {.column width="80%"}
+> Key fact or update
+>
+> - **Detail one** — explanation
+> - **Detail two** — explanation
+:::
+::::
+
+::: {.notes}
+- Context for the chair; what to say beyond the slide
+:::
+
+
+<!-- ========== BOARD: LABELLED AGENDA ITEM (discussion) ========== -->
+## 3a. Discussion topic {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+*(discussion)*
+:::
+
+::: {.column width="80%"}
+> Framing question or key context for board discussion
+>
+> - **Point one**
+> - **Point two**
+>
+> **Board input sought**: what feedback or steer is needed
+:::
+::::
+
+::: {.notes}
+- Steer the discussion; this is minuted as guidance, not a formal policy
+:::
+
+
+<!-- ========== BOARD: VOTE — CONTEXT SLIDE ========== -->
+## 2c. Item requiring vote *(vote)* {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+**Vote required**
+
+1. **Background**
+2. **Rationale**
+:::
+
+::: {.column width="80%"}
+> - Key fact justifying the vote
+> - Financial or operational detail
+> - Why board approval is needed (e.g. threshold, bylaw reference)
+:::
+::::
+
+::: {.notes}
+- Present the background; the resolution follows on the next slide
+:::
+
+
+<!-- ========== BOARD: VOTE — RESOLUTION SLIDE ========== -->
+## 2c. Item — resolution {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+> **RESOLVED**, that [body of the resolution, stating exactly what is
+> authorised, with any limits or conditions].
+
+- Clarifying note (e.g. "authorisation ceiling, not a spending commitment")
+:::
+
+::: {.column width="40%"}
+**Vote**:
+
+- [ ] Director One
+- [ ] Director Two
+- [ ] Director Three
+- [ ] Director Four
+:::
+::::
+
+::: {.notes}
+- Read the resolution aloud, then ask whether all are in favour
+:::
+
+
+<!-- ========== BOARD: RESOLUTION WITH RECUSAL ========== -->
+## 3c. Item — resolution {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+> **RESOLVED**, that [body of the resolution].
+:::
+
+::: {.column width="40%"}
+**Vote** *(Chair recused)*:
+
+- ~~Director One~~ *(recused — reason)*
+- [ ] Director Two
+- [ ] Director Three
+- [ ] Director Four
+:::
+::::
+
+::: {.notes}
+- Chair recuses because [reason]; pass the chair to [role] for this vote
+- Read the resolution aloud, then ask whether all are in favour
+:::
+
+
+<!-- ========== BOARD: ACTION ITEMS / NEXT MEETING ========== -->
+## 5. Next steps & next meeting {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+:::
+
+::: {.column width="80%"}
+> **Action items**:
+>
+> - [ ] Action one (owner; by when)
+> - [ ] Action two (owner)
+> - [ ] Action three (all directors)
+>
+> **Next meeting**: Quarter/Year (cadence reference) *(date to be set)*
+:::
+::::
+
+::: {.notes}
+- Carry forward any open items from this meeting
+:::
+
+
+<!-- ========== BOARD: CLOSING (minimal, centered) ========== -->
+## {.center .smaller}
+
+<br><br>
+
+### Thank you
+
+<br>
+
+::: {style="font-size: 0.7em;"}
+Chair Name — Title — Role
+
+Organisation Name · Legal status
+
+[website.org](https://example.org)
+:::

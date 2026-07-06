@@ -1,0 +1,168 @@
+/*-- scss:defaults --*/
+
+// ============================================================================
+// FBB — reveal.js presentation theme
+// Derived from flatbayband.ca (WordPress Twenty Seventeen 4.1) with the
+// style-from-website workflow (see references/style-from-website.md).
+// The site's palette is deliberately monochrome: charcoal text on white,
+// with identity carried by type (Libre Franklin), the bullet separator
+// convention, and content — not color. This theme stays faithful to that.
+// Variables are the reveal.js Sass dialect, not the Bootstrap/website one.
+// ============================================================================
+
+// === FBB design tokens (from the site's theme CSS) ===
+$fbb-paper:    #ffffff;  // page background
+$fbb-ink:      #333333;  // body text
+$fbb-ink-deep: #222222;  // headings, links, strong accents
+$fbb-ink-soft: #767676;  // secondary text, eyebrow, muted (WCAG AA on white)
+$fbb-rule:     #dddddd;  // hairline dividers
+$fbb-wash:     #fafafa;  // soft background wash (code blocks, asides)
+
+// === Fonts (Libre Franklin loads via include-in-header, see this pack's
+//     _quarto.yml; the fallback stack is the site's own) ===
+$font-family-sans-serif: "Libre Franklin", "Helvetica Neue", helvetica,
+  arial, sans-serif !default;
+
+// === reveal.js variable overrides ===
+$body-bg:    $fbb-paper;
+$body-color: $fbb-ink;
+$link-color: $fbb-ink-deep;
+$link-color-hover: $fbb-ink-deep;
+$selection-background-color: rgba(34, 34, 34, 0.12);
+
+$presentation-font-size-root: 36px;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: $fbb-ink-deep;
+$presentation-heading-font-weight: 800;   // the site's bold heading voice
+$presentation-heading-letter-spacing: -0.01em;
+$presentation-h2-font-size: 1.25em;
+
+$code-block-bg: $fbb-wash;
+$code-block-border-color: $fbb-rule;
+$code-color: $fbb-ink-deep;
+
+/*-- scss:rules --*/
+
+// Mirror tokens to CSS custom properties for use in layouts and hand CSS.
+:root {
+  --fbb-paper:    #{$fbb-paper};
+  --fbb-ink:      #{$fbb-ink};
+  --fbb-ink-deep: #{$fbb-ink-deep};
+  --fbb-ink-soft: #{$fbb-ink-soft};
+  --fbb-rule:     #{$fbb-rule};
+  --fbb-wash:     #{$fbb-wash};
+}
+
+.reveal { -webkit-font-smoothing: antialiased; }
+.reveal .slides { text-align: left; }   // left-aligned editorial composition
+
+// --- Title slide -------------------------------------------------------------
+// Quarto's generated title slide (from frontmatter). Large light-weight
+// display type over the bold heading voice; both are Libre Franklin weights
+// the site loads.
+.reveal .quarto-title-block .title,
+.reveal .title-slide h1 {
+  font-weight: 300;
+  font-size: 2.1em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--fbb-ink-deep);
+}
+.reveal .title-slide .subtitle,
+.reveal .quarto-title-block .subtitle {
+  color: var(--fbb-ink-soft);
+  font-size: 0.85em;
+}
+.reveal .title-slide .quarto-title-authors,
+.reveal .title-slide .date {
+  color: var(--fbb-ink-soft);
+  font-size: 0.6em;
+}
+
+// Hero components (used by the title-hero layout in layouts.qmd).
+.reveal .eyebrow {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fbb-ink-soft);
+  margin: 0 0 0.9em;
+}
+.reveal hr.foundation,
+.reveal .foundation {
+  width: 46px;
+  height: 2px;
+  background: var(--fbb-ink-deep);
+  border: 0;
+  opacity: 1;
+  margin: 0 0 1.2em;
+}
+.reveal .principle {
+  font-weight: 300;
+  font-size: 1.9em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--fbb-ink-deep);
+  margin: 0 0 0.8em;
+}
+.reveal .principle .key {
+  white-space: nowrap;
+  box-shadow: inset 0 -0.09em 0 var(--fbb-ink-deep);  // charcoal underline
+}
+.reveal .principle .soft { color: var(--fbb-ink-soft); }
+.reveal .subhead {
+  font-size: 0.72em;
+  color: var(--fbb-ink-soft);
+  max-width: 46ch;
+  margin: 0;
+}
+.reveal .nowrap { white-space: nowrap; }
+
+// --- {.center} slides: Quarto's .center is vertical-only; add horizontal ----
+.reveal .slides section.center { text-align: center; }
+
+// --- Section-divider slides (# headings, .center): light display weight -----
+.reveal section.center h1,
+.reveal section.center h2 {
+  font-weight: 300;
+}
+
+// --- Links: charcoal with a subtle underline (the site's treatment) ----------
+.reveal .slides a {
+  color: var(--fbb-ink-deep);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(34, 34, 34, 0.35);
+}
+.reveal .slides a:hover { border-bottom-color: var(--fbb-ink-deep); }
+
+// --- Blockquotes: charcoal spine + faint wash --------------------------------
+.reveal blockquote {
+  border-left: 3px solid var(--fbb-ink-deep);
+  background: var(--fbb-wash);
+  padding: 0.5em 0.9em;
+  margin: 0.6em 0;
+  box-shadow: none;
+  font-style: normal;
+}
+
+// --- Chrome: footer, slide numbers, progress ---------------------------------
+.reveal .footer {
+  color: var(--fbb-ink-soft);
+  font-size: 15px;
+}
+.reveal .slide-number {
+  color: var(--fbb-ink-soft);
+  background: transparent;
+}
+.reveal .progress { color: var(--fbb-ink-deep); height: 2px; }
+
+// --- Motion & accessibility ---------------------------------------------------
+.reveal a:focus-visible,
+.reveal summary:focus-visible {
+  outline: 2px solid var(--fbb-ink-deep);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section,
+  .reveal .progress span { transition: none !important; }
+}

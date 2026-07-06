@@ -1,0 +1,22 @@
+---
+title: "Our Mission"
+---
+
+<!-- Excerpt-length example page for the fbb style pack, derived from
+     https://flatbayband.ca/fbb-wp/about/ (fetched 2026-07-06). The
+     mission statement is reproduced verbatim, punctuation and all,
+     demonstrating the verbatim-quote treatment. -->
+
+> "A non-profit village council developing the native community of Flat
+> Bay East, Flat Bay West & St. Teresa, representing our Mi'kmaq people &
+> citizenship. Our mission is to maintain a self-governance structure, to
+> deliver Social Development, Environmental Heritage, Wellness & Community
+> Economic Initiatives and to preserve the Mi'kmaq Culture by restoring
+> identity, encouraging pride & unity & supporting spiritual & artistic
+> expression."
+
+## Ewipkek • Calm Waters
+
+The community's Mi'kmaq name and tagline reflect its home on the west
+coast of Newfoundland, where it hosts the annual
+Bay St. George Powwow.

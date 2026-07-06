@@ -19,6 +19,16 @@ The skill applies anti-hallucination evidence rules that prefer verifiable web a
 
 Release history is in [`fbb-doc-coauthoring/references/CHANGELOG.md`](fbb-doc-coauthoring/references/CHANGELOG.md).
 
+### [`quarto-revealjs-companion`](quarto-revealjs-companion/)
+
+Work with LLM agents to build slide decks in [Quarto](https://quarto.org/), a free tool that turns plain text files into polished presentations. The skill drafts a few slides at a time and asks for your feedback as it goes, instead of dumping a finished deck on you. Built-in checks catch common problems before you present: slides with too much text, broken links, or missing images. It knows the difference between a teaching deck and a board-meeting deck, and it comes with two looks: a plain `default`, and `fbb`, which matches the [flatbayband.ca](https://flatbayband.ca/) website. If your organisation has its own website, point the LLM agent to the URL and let it create a matching look for your decks, using colours and fonts only (never your logo or artwork, which stay yours).
+
+The `issues/` folder is a look behind the scenes: five records of how this skill was reviewed and improved during development, kept as learning material for anyone adapting this agent skill to their own projects and organisations.
+
+### [`quarto-website-companion`](quarto-website-companion/)
+
+The companion for **Quarto websites**: writing new web pages, editing existing ones, and keeping small sites consistent. Its built-in checks protect the wording that matters to your organisation. In the `fbb` setup, for example, names like *No'kmaq Village* and *Ewipkek* can never be re-spelled or broken across lines, and only the official contact address (`info@flatbayband.ca`) may appear on a page; personal staff emails are kept off the site by design. Three short example pages derived from flatbayband.ca show what finished pages look like, and step-by-step publishing checklists (Netlify, Cloudflare) are included in `references/deploy.md`. Like the slides skill, it contains instructions for any LLM agent to inspect your organisation's existing website and match its look.
+
 ## Composing with `ai4biomed-skills`
 
 If your work involves a literature review, evidence-informed proposals, or citation-heavy progress reports, the [`search-pubmed`](https://github.com/nicomarr/ai4biomed-skills/tree/main/search-pubmed) and [`search-openalex`](https://github.com/nicomarr/ai4biomed-skills/tree/main/search-openalex) skills from [`ai4biomed-skills`](https://github.com/nicomarr/ai4biomed-skills) compose well with `fbb-doc-coauthoring`'s evidence-grounding rules. Rather than duplicate them here, install them straight from that repo:
@@ -43,7 +53,7 @@ To get started with Claude Code, run `claude` in the terminal and follow the log
 
 ## Installing a skill
 
-To use a skill with Claude, the skill folder needs to be packaged as a zip archive (conventionally with a `.skill` extension) and loaded into your Claude runtime. Two paths, depending on whether you want a pre-built file or to build it yourself.
+To use a skill with an LLM agent, the skill folder needs to be packaged as a zip archive (conventionally with a `.skill` extension) and loaded into your agent runtime. Two paths, depending on whether you want a pre-built file or to build it yourself.
 
 **Download a pre-built archive.** Once releases are published, grab the `.skill` file for the version you want from the repo's [Releases page](https://github.com/nicomarr/ai4nonprofit-skills/releases). This is the same content as the folder in the repo, pre-zipped and version-tagged.
 
@@ -56,7 +66,7 @@ zip -r fbb-doc-coauthoring.skill fbb-doc-coauthoring -x "*/__pycache__/*" "*/.DS
 
 On macOS you can also right-click the skill folder in Finder → **Compress "fbb-doc-coauthoring"** → then rename the resulting `.zip` to `.skill`.
 
-Then install the `.skill` file in your Claude runtime — see the [Agent Skills documentation](https://agentskills.io/) for the current install path in the desktop app, Claude Code, Claude Cowork, etc.
+Then install the `.skill` file in your agent runtime — see the [Agent Skills documentation](https://agentskills.io/) for the current install path in your client (desktop app, CLI, etc.).
 
 ## Forking a skill for another community organisation
 
@@ -100,4 +110,4 @@ Developed alongside the *AI Literacy & Capacity Building for Rural Mi'kmaw Natio
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Nico Marr.
 
-Each skill folder also contains a copy of the license so the `LICENSE` file travels inside the packaged `.skill` archive. The MIT license allows commercial use, modification, and redistribution with attribution; in practice this means you're free to build on these skills in your own community work, with or without affiliation to FBB or the Mi'kmaw initiative.
+Each skill folder also contains a copy of the license so the `LICENSE` file travels inside the packaged `.skill` archive. The MIT license allows commercial use, modification, and redistribution, provided the copyright and license notice is preserved; in practice this means you're free to build on these skills in your own community work, with or without affiliation to FBB or the Mi'kmaw initiative.

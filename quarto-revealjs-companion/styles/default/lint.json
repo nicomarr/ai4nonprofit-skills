@@ -1,0 +1,5 @@
+{
+  "max_words": 50,
+  "smaller_max_words": 100,
+  "hard_max_words": 130
+}
