@@ -1,0 +1,26 @@
+---
+title: "Pjila'si! Welcome!"
+---
+
+<!-- Excerpt-length example page for the fbb style pack, derived from
+     https://flatbayband.ca/fbb-wp/ (fetched 2026-07-06). Deliberately
+     short: these pages exist to exercise the pack's conventions and show
+     Quarto page structure, not to republish the site. Spelling of
+     No'kmaq Village follows the site title and FBB's canonical usage.
+     Images (logo, double-curve motifs) are FBB's cultural property and
+     are not bundled with this pack. -->
+
+No'kmaq Village, governed by the Flat Bay Band Inc., stands as a beacon
+of Indigenous self-governance and cultural preservation in Canada.
+Established in 1971 and later adopting its current name in 2012, it
+represents a significant chapter in the history and ongoing story of the
+Mi'kmaq people.
+
+## Beyond Flat Bay
+
+As the lead partner in the Newfoundland Alliance of Rural Mi'kmaw
+Nations (NARMN), No'kmaq Village supports rural Mi'kmaw Chiefs and bands
+across the island.
+
+See the [About](about.qmd) page for the community's mission, and
+[Contact](contact.qmd) for hours and the general contact address.

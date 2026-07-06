@@ -1,0 +1,26 @@
+# Project template for FBB presentation projects.
+# Copy next to your decks and adjust paths; individual .qmd frontmatter
+# stays short because the shared options live here.
+project:
+  output-dir: _site
+
+format:
+  revealjs:
+    theme: [default, theme.scss]   # adjust the path if the pack lives elsewhere
+    footer: "Flat Bay Band, Inc. • No'kmaq Village"
+    slide-number: true
+    transition: slide
+    background-transition: fade
+    highlight-style: github
+    code-overflow: wrap
+    link-external-newwindow: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+execute:
+  echo: true
+  warning: false
+  message: false

@@ -1,0 +1,171 @@
+---
+title: "[Organization Name]"
+subtitle: "_[Quarter] [Year] Board Meeting_"
+date: 2026-06-01
+date-format: "MMMM D, YYYY"
+author: "[Chair Name]"
+format:
+  revealjs:
+    embed-resources: true
+    link-external-newwindow: true
+    footer: "[Organization Legal Name] -- [Quarter] [Year] Board Meeting -- [Date]"
+    theme: default
+execute:
+  echo: false
+---
+
+## Agenda {.smaller}
+
+:::: {.columns}
+::: {.column width="30%"}
+1. **Opening & quorum**
+2. **Organizational update**
+3. **Fundraising strategy** *(main discussion)*
+4. **Board composition**
+5. **Other business**
+:::
+
+::: {.column width="70%"}
+> **Votes required**:
+>
+> - [ ] [Legal Vendor] engagement, fees up to $[amount] (Item 2)
+> - [ ] Contracting delegation to ED, $[amount]/agreement, $[amount]/year (Item 3)
+>
+> **Notes**:
+>
+> - [Previous quarter] minutes ratified by written consent; no vote needed
+> - Quorum: 3 of 5 directors required
+:::
+::::
+
+::: {.notes}
+- Confirm quorum before proceeding (3 of 5 required). [Director D] expected absent (travelling).
+- Two votes today: [Legal Vendor] engagement (Item 2) and contracting delegation (Item 3). Everything else is discussion.
+:::
+
+
+## 1. Opening & quorum {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+1. **Attendance**
+2. **Quorum**
+3. **Minutes**
+:::
+
+::: {.column width="80%"}
+> **Called to order**: _______ US Eastern / _______ Central European
+>
+> **Directors** (quorum: 3 of 5):
+>
+> - [ ] [Chair Name] *(Chair, ED)*
+> - [ ] [Secretary Name] *(Secretary)*
+> - [ ] [Treasurer Name] *(Treasurer)*
+> - [ ] [Director D]
+> - [ ] [Director E]
+>
+> **Advisory**: *(to be recorded)*
+>
+> **Minutes**: Q1 ratified by written consent (Apr 1); no vote needed
+:::
+::::
+
+::: {.notes}
+- Confirm who is present before proceeding; record names in the minutes.
+- Previous quarter's minutes were ratified by unanimous written consent and certified by the Secretary, so there is no minutes vote at this meeting.
+:::
+
+
+## 2. Organizational & financial update {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+1. **Tax status**
+2. **Partners**
+3. **Finances**
+:::
+
+::: {.column width="80%"}
+> **501(c)(3) determination** received:
+>
+> - Public charity; EIN [XX-XXXXXXX]
+> - Contributions are **tax-deductible**
+>
+> **Partnership activity**:
+>
+> - **[Partner Institution A]**: [status update]
+> - **[Partner Institution B]**: [status update]
+>
+> **[Primary Bank] balance**: ~$[amount] *([Treasurer Name] to confirm)*; **Form 990-EZ** on extension (~[deadline])
+:::
+::::
+
+::: {.notes}
+- Brief financial and operational update; detail on specific items follows in later slides.
+- Ask the Treasurer to confirm the bank balance.
+:::
+
+
+## 3. Contracting delegation — resolution *(vote)* {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+> **RESOLVED**, that under Bylaws Section [X.X] the Executive Director is authorised to [action being delegated], up to **USD [amount] per agreement** and **USD [amount] in aggregate per fiscal year**; the Executive Director reports each executed agreement at the next regular meeting.
+:::
+
+::: {.column width="40%"}
+**Vote** *(Chair recused)*:
+
+- ~~[Chair Name]~~ *(recused — ED)*
+- [ ] [Secretary Name]
+- [ ] [Treasurer Name]
+- [ ] [Director D]
+- [ ] [Director E]
+:::
+::::
+
+::: {.notes}
+- Chair recuses: the resolution delegates authority to the ED role, which the Chair holds. Pass the chair to the Secretary for this vote.
+- Read the resolution aloud, then ask whether all are in favor.
+- Authorization ceiling, not a spending commitment.
+:::
+
+
+## 4. Next steps & next meeting {.smaller}
+
+:::: {.columns}
+::: {.column width="20%"}
+:::
+
+::: {.column width="80%"}
+> **Action items**:
+>
+> - [ ] [Filing or compliance task] (responsible party; deadline)
+> - [ ] [Ongoing initiative] (all directors)
+> - [ ] [Follow-up from today's discussion] (assigned director)
+> - [ ] [Standing item carried forward]
+>
+> **Next meeting**: [Next quarter] (quarterly schedule, Bylaws [X.X]) *(date to be set)*
+:::
+::::
+
+::: {.notes}
+- Carry forward any delegated actions for reporting at the next meeting.
+:::
+
+
+## {.center .smaller}
+
+<br><br>
+
+### Thank you
+
+<br>
+
+::: {style="font-size: 0.7em;"}
+[Chair Name] — Board Chair & Executive Director — Co-founder
+
+[Organization Name] · U.S. 501(c)(3) public charity
+
+[[org-website.org]](https://org-website.example.org)
+:::

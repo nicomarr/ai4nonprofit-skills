@@ -1,0 +1,122 @@
+/*-- scss:defaults --*/
+
+// ============================================================================
+// FBB — Quarto website theme
+// Derived from flatbayband.ca (WordPress Twenty Seventeen 4.1) with the
+// style-from-website workflow (see references/style-from-website.md).
+// Faithful monochrome: charcoal on white, Libre Franklin, bold headings.
+// Variables are the Bootstrap/Quarto dialect (not the reveal.js one).
+// ============================================================================
+
+// === FBB design tokens (from the site's theme CSS) ===
+$fbb-paper:    #ffffff;
+$fbb-ink:      #333333;
+$fbb-ink-deep: #222222;
+$fbb-ink-soft: #767676;
+$fbb-rule:     #dddddd;
+$fbb-wash:     #fafafa;
+
+// === Fonts (loaded via Google Fonts <link> in the page <head>) ===
+$font-family-sans-serif: "Libre Franklin", "Helvetica Neue", helvetica,
+  arial, sans-serif !default;
+
+// === Bootstrap / Quarto variable overrides ===
+$body-bg:               $fbb-paper;
+$body-color:            $fbb-ink;
+$link-color:            $fbb-ink-deep;
+$link-hover-color:      $fbb-ink-deep;
+$headings-color:        $fbb-ink-deep;
+$headings-font-weight:  800;
+$border-color:          $fbb-rule;
+
+$navbar-bg:             $fbb-paper;
+$navbar-fg:             $fbb-ink-deep;
+
+$code-block-bg:         $fbb-wash;
+$code-color:            $fbb-ink-deep;
+
+/*-- scss:rules --*/
+
+:root {
+  --fbb-paper:    #{$fbb-paper};
+  --fbb-ink:      #{$fbb-ink};
+  --fbb-ink-deep: #{$fbb-ink-deep};
+  --fbb-ink-soft: #{$fbb-ink-soft};
+  --fbb-rule:     #{$fbb-rule};
+  --fbb-wash:     #{$fbb-wash};
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+// --- Header / navbar: white, hairline rule, bold charcoal links (the
+//     site's menu treatment) ------------------------------------------------
+.navbar {
+  border-bottom: 1px solid var(--fbb-rule);
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--fbb-ink-deep);
+  }
+  .nav-link {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--fbb-ink-deep);
+    &:hover { color: var(--fbb-ink-soft); }
+  }
+}
+
+// --- Type: the site's heading voice ----------------------------------------
+h1 {
+  font-weight: 300;             // large display weight (site description role)
+  font-size: 2.2rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+h2 {
+  font-weight: 800;
+  font-size: 1.35rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fbb-rule);   // T17's sectioned-page rhythm
+}
+h2:first-of-type { border-top: 0; padding-top: 0; }
+h3, h4, h5 { font-weight: 800; }
+
+// --- Links: charcoal with underline (the site's treatment) ------------------
+main a {
+  color: var(--fbb-ink-deep);
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 rgba(34, 34, 34, 0.35);
+  &:hover { box-shadow: inset 0 -1px 0 var(--fbb-ink-deep); }
+}
+
+// --- Lead paragraph ----------------------------------------------------------
+.lead {
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--fbb-ink);
+}
+
+// --- Blockquotes: charcoal spine + faint wash (mission-statement treatment) --
+blockquote {
+  border-left: 3px solid var(--fbb-ink-deep);
+  background: var(--fbb-wash);
+  padding: 0.75rem 1.1rem;
+  margin: 1rem 0;
+  color: var(--fbb-ink);
+  font-style: normal;
+}
+
+// --- Footer ------------------------------------------------------------------
+.nav-footer {
+  border-top: 1px solid var(--fbb-rule);
+  color: var(--fbb-ink-soft);
+  font-size: 0.85rem;
+  a { color: var(--fbb-ink-soft); }
+}
+
+// --- Accessibility -----------------------------------------------------------
+a:focus-visible {
+  outline: 2px solid var(--fbb-ink-deep);
+  outline-offset: 2px;
+}

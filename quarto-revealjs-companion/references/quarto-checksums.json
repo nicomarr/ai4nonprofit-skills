@@ -1,0 +1,24 @@
+{
+  "_comment": [
+    "Known-good SHA-256 digests for Quarto Linux release tarballs.",
+    "Populate from the official release asset quarto-{VERSION}-checksums.txt:",
+    "  https://github.com/quarto-dev/quarto-cli/releases/download/v{VERSION}/quarto-{VERSION}-checksums.txt",
+    "Used by scripts/sandbox_verification.py: the CLI 'setup' command resolves",
+    "an uploaded tarball's expected digest from here, and bootstrap_quarto's",
+    "GitHub stage cross-checks the live checksums.txt against these entries.",
+    "An empty registry disables both conveniences but nothing else: the GitHub",
+    "install path still verifies against the release's own checksums.txt, and",
+    "'setup' still accepts --sha256 pasted from the download page.",
+    "Entry format: \"1.7.32\": {\"linux-amd64\": \"<64-hex>\", \"linux-arm64\": \"<64-hex>\"}"
+  ],
+  "releases": {
+    "1.7.31": {
+      "linux-amd64": "61149ee0c2dc2426aa0431b01e26313b100615c7a164b2150a45e34c4d1ecc57",
+      "linux-arm64": "0cec17c96ab8f3102a0d9863dfa828199f39cb0db5dbcb6e1385e0d05665af04"
+    },
+    "1.9.38": {
+      "linux-amd64": "ea8c897368791ad9f200010c087ea3111b2e556b12a960487dd4e216902aa102",
+      "linux-arm64": "75fbc5c1121ffe65e564e9d24711db2ad8f617f9552f5dc7d8a06307d72dde38"
+    }
+  }
+}

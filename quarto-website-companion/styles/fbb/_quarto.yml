@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: _site
+
+lang: en
+
+website:
+  title: "Flat Bay Band, Inc. • No'kmaq Village"
+  description: "Ewipkek • Calm Waters — a Mi'kmaw community organisation on the west coast of Newfoundland: self-governance, community programmes, and Mi'kmaq cultural preservation"
+  navbar:
+    background: light
+    title: "Flat Bay Band, Inc. • No'kmaq Village"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+      - href: contact.qmd
+        text: Contact
+  page-footer:
+    border: false
+    center: |
+      Flat Bay Band, Inc. • No'kmaq Village · [info@flatbayband.ca](mailto:info@flatbayband.ca)
+
+format:
+  html:
+    theme: theme.scss
+    toc: false
+    page-layout: article
+    smooth-scroll: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">

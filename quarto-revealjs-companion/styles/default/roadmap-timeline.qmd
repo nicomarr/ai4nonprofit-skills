@@ -1,0 +1,61 @@
+<!--
+ROADMAP / COURSE-TIMELINE SLIDE
+===============================
+A vertical timeline that marks the current lesson with `.active`. Drop this in
+near the start of a lesson deck. The <style> block can live on this slide (as
+below) or be moved into a shared CSS file referenced from _quarto.yml.
+
+To use: list the items, and add `.active` to the timeline-item for THIS lesson.
+-->
+
+## Roadmap {.smaller}
+
+```{=html}
+<style>
+.reveal .roadmap { margin-left: 60px; margin-top: 5px; }
+.reveal .roadmap .timeline-item {
+  position: relative; padding-left: 50px; margin-bottom: 18px;
+  font-size: 0.95em; color: #888; line-height: 1.1;
+}
+.reveal .roadmap .timeline-item::before {
+  content: ''; position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%); width: 30px; height: 30px;
+  border-radius: 50%; border: 2.5px solid #4a9d5f; background-color: white;
+}
+.reveal .roadmap .timeline-item:not(:last-child)::after {
+  content: ''; position: absolute; left: 14px; top: calc(50% + 15px);
+  width: 2px; height: calc(100% + 18px); background-color: #4a9d5f;
+}
+.reveal .roadmap .timeline-item.active { font-weight: bold; color: black; }
+.reveal .roadmap .timeline-item.active::before {
+  background-color: #2c5f8d; border-color: #2c5f8d;
+}
+</style>
+```
+
+<br>
+
+::: {.roadmap}
+::: {.timeline-item}
+Lesson 1: Introduction to AI and LLMs
+:::
+
+::: {.timeline-item}
+Lesson 2: Context Engineering
+:::
+
+::: {.timeline-item .active}
+Lesson 3: Introduction to APIs and Jupyter Notebooks
+:::
+
+::: {.timeline-item}
+Lesson 4: Systematic Error Analysis & Evaluation
+:::
+:::
+
+<br>
+**Format:** One-line note about session cadence / format
+
+::: {.notes}
+- Mention what's coming next session
+:::
