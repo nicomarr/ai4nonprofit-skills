@@ -7,7 +7,7 @@ A small collection of [Agent Skills](https://agentskills.io/) for nonprofit and 
 
 The skills here are designed to be useful out of the box for the organisation they were built with, then forked and re-grounded for others. The first published skill (`fbb-doc-coauthoring`) is grounded in FBB's own website content and a 2026 Newfoundland-and-Labrador funding-landscape report; the patterns it encodes — orientation against a bundled reference corpus, evidence-grounding rules, eligibility-track confirmation, cultural-fit review — generalise to any community-led nonprofit working with Canadian Indigenous funders or similar landscapes.
 
-Each skill is a self-contained folder with a `SKILL.md`, any reference files or scripts it needs, and a `CHANGELOG.md` tracking releases. Each skill installs into any [Agent Skills-compatible agent product](https://agentskills.io/clients).
+Each skill is a self-contained folder with a `SKILL.md`, any reference files or scripts it needs, and — where releases are tracked — a `CHANGELOG.md`. Each skill installs into any [Agent Skills-compatible agent product](https://agentskills.io/clients).
 
 ## Skills
 
@@ -28,6 +28,12 @@ The `issues/` folder is a look behind the scenes: five records of how this skill
 ### [`quarto-website-companion`](quarto-website-companion/)
 
 The companion for **Quarto websites**: writing new web pages, editing existing ones, and keeping small sites consistent. Its built-in checks protect the wording that matters to your organisation. In the `fbb` setup, for example, names like *No'kmaq Village* and *Ewipkek* can never be re-spelled or broken across lines, and only the official contact address (`info@flatbayband.ca`) may appear on a page; personal staff emails are kept off the site by design. Three short example pages derived from flatbayband.ca show what finished pages look like, and step-by-step publishing checklists (Netlify, Cloudflare) are included in `references/deploy.md`. Like the slides skill, it contains instructions for any LLM agent to inspect your organisation's existing website and match its look.
+
+### [`fact-check`](fact-check/)
+
+Verify a draft before it goes out. The skill lists every checkable claim in a document, gives each one a verdict, and backs it with two independent sources — publisher, page title, a link that lands on the sentence being cited, the date retrieved, and a short quote — returned as a Markdown table the reader can confirm without taking your word for it. Its governing rule is that no URL may be written unless the page was actually opened: a paywalled, dead, or merely remembered source counts as no source rather than a plausible-looking one. Claims resting on the author's own first-hand knowledge are routed back to the author instead of into a search, and the scope of the job is agreed with you before any searching starts.
+
+Useful ahead of publishing a newsletter article, funder-facing proposal, or annual report section, and especially where a draft was written from memory or by an LLM. Unlike the other skills here it bundles no reference corpus — it is a single `SKILL.md` and needs only web search and fetch, which makes it organisation-agnostic and safe to pair with any of the document-authoring skills above.
 
 ## Composing with `ai4biomed-skills`
 
